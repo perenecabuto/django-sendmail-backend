@@ -31,9 +31,7 @@ class EmailBackend(BaseEmailBackend):
         if not email_message.recipients():
             return False
         try:
-            ps = Popen(['/usr/sbin/sendmail'] +
-                       list(email_message.recipients()),
-                       stdin=PIPE, stderr=PIPE)
+            ps = Popen(['/usr/sbin/sendmail', '-t'], stdin=PIPE, stderr=PIPE)
             ps.stdin.write(email_message.message().as_string())
             (stdout, stderr) = ps.communicate()
         except:
